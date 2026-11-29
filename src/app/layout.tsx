@@ -107,14 +107,12 @@ const clinicSchema = {
     worstRating: "1",
   },
   openingHoursSpecification: [
-    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Wednesday"], opens: "11:00", closes: "21:30" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Wednesday", "Friday"], opens: "11:00", closes: "21:30" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Tuesday"], opens: "10:00", closes: "21:30" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Thursday"], opens: "11:00", closes: "13:30" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Thursday"], opens: "16:30", closes: "21:30" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Friday"], opens: "10:30", closes: "13:30" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Friday"], opens: "16:30", closes: "21:30" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday"], opens: "10:30", closes: "21:30" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday"], opens: "11:00", closes: "19:30" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday"], opens: "12:00", closes: "19:30" },
   ],
   employee: {
     "@type": "Physician",

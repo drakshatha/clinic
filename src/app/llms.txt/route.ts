@@ -75,7 +75,7 @@ export function GET() {
     `- Specialist: ${site.doctor}, MDS Prosthodontist`,
     `- Address: K M Arcade, opp. Swimming Pool & Bus Stop, next to Buddha Statue, Mahalakshmi Layout, Bengaluru 560096`,
     `- Landmark: Near Mahalakshmi Metro Station`,
-    `- Hours: Mon & Wed 11 AM–9:30 PM | Tue 10 AM–9:30 PM | Thu 11 AM–1:30 PM & 4:30–9:30 PM | Fri 10:30 AM–1:30 PM & 4:30–9:30 PM | Sat 10:30 AM–9:30 PM | Sun 11 AM–7:30 PM`,
+    `- Hours: Mon/Wed/Fri 11 AM–9:30 PM | Tue 10 AM–9:30 PM | Thu 11 AM–1:30 PM & 4:30–9:30 PM | Sat 10:30 AM–9:30 PM | Sun 12 PM–7:30 PM`,
     `- Phone: ${site.phoneDisplay}`,
     `- Google Maps: ${site.gbpPage}`,
     `- Google rating: ${site.rating} stars | ${site.reviewCount}+ reviews`,

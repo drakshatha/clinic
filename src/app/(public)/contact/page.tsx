@@ -86,12 +86,11 @@ export default function ContactPage() {
                 <strong className="block text-navy mb-1">Hours</strong>
                 <table className="text-muted text-xs mt-1 border-separate" style={{borderSpacing: "0 2px"}}>
                   <tbody>
-                    <tr><td className="pr-4 font-medium text-navy-soft">Mon, Wed</td><td>11:00 AM – 9:30 PM</td></tr>
+                    <tr><td className="pr-4 font-medium text-navy-soft">Mon, Wed, Fri</td><td>11:00 AM – 9:30 PM</td></tr>
                     <tr><td className="pr-4 font-medium text-navy-soft">Tuesday</td><td>10:00 AM – 9:30 PM</td></tr>
-                    <tr><td className="pr-4 font-medium text-navy-soft">Thu</td><td>11:00 AM – 1:30 PM &amp; 4:30 – 9:30 PM</td></tr>
-                    <tr><td className="pr-4 font-medium text-navy-soft">Fri</td><td>10:30 AM – 1:30 PM &amp; 4:30 – 9:30 PM</td></tr>
+                    <tr><td className="pr-4 font-medium text-navy-soft">Thursday</td><td>11:00 AM – 1:30 PM &amp; 4:30 – 9:30 PM</td></tr>
                     <tr><td className="pr-4 font-medium text-navy-soft">Saturday</td><td>10:30 AM – 9:30 PM</td></tr>
-                    <tr><td className="pr-4 font-medium text-navy-soft">Sunday</td><td>11:00 AM – 7:30 PM</td></tr>
+                    <tr><td className="pr-4 font-medium text-navy-soft">Sunday</td><td>12:00 PM – 7:30 PM</td></tr>
                   </tbody>
                 </table>
               </li>
