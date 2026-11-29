@@ -18,7 +18,7 @@ import { getGoogleReviews } from "@/lib/google-reviews";
 
 export const metadata: Metadata = {
   title: `Prosthodontist in Bengaluru | Dental Implants & Full Mouth Rehabilitation | ${site.doctor}`,
-  description: `${site.doctor}, MDS Prosthodontist in ${site.area}, ${site.city}. Specialist in dental implants, full mouth rehabilitation, crowns, dentures & cosmetic smile makeovers. Open daily 11 AM – 9:30 PM. Book a consultation.`,
+  description: `${site.doctor}, MDS Prosthodontist in ${site.area}, ${site.city}. Specialist in dental implants, full mouth rehabilitation, crowns, dentures & cosmetic smile makeovers. Mon–Sat 10:30 AM–9:30 PM, Sun till 7:30 PM. Book a consultation.`,
   alternates: { canonical: "/" },
   openGraph: {
     title: `Prosthodontist in Bengaluru | ${site.doctor} — ${site.name}`,
@@ -90,7 +90,7 @@ export default async function HomePage() {
                 next to Buddha Statue, Mahalakshmi Layout,<br />
                 Bengaluru, Karnataka 560096
               </address>
-              <p className="text-sm text-muted mb-1">🕐 Open daily 11 AM – 9:30 PM</p>
+              <p className="text-sm text-muted mb-1">🕐 {site.hoursShort}</p>
               <p className="text-sm text-muted mb-4">📍 Near Mahalakshmi Metro Station</p>
               <a
                 href="https://www.google.com/maps/search/Akshatha+Dental+Clinic+Mahalakshmi+Layout+Bengaluru"

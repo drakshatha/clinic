@@ -21,7 +21,7 @@ export function Footer() {
             crowns, dentures &amp; smile restoration by {site.doctor}, MDS Prosthodontist.
           </p>
           <p className="mt-4 text-xs text-white/40">
-            Open daily 11 AM – 9:30 PM
+            {site.hoursShort}
           </p>
         </div>
 

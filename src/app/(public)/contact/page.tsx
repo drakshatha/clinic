@@ -9,11 +9,11 @@ import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: `Book Appointment | Prosthodontist in Mahalakshmi Layout, Bengaluru`,
-  description: `Book a dental consultation with Dr. Akshatha V, MDS Prosthodontist in Mahalakshmi Layout, Bengaluru. Call ${site.phoneDisplay} or request an appointment online. Open daily 11 AM – 9:30 PM.`,
+  description: `Book a dental consultation with Dr. Akshatha V, MDS Prosthodontist in Mahalakshmi Layout, Bengaluru. Call ${site.phoneDisplay} or request an appointment online. Mon–Sat 10:30 AM–9:30 PM, Sun till 7:30 PM.`,
   alternates: { canonical: "/contact" },
   openGraph: {
     title: `Contact & Book Appointment | ${site.name}, Bengaluru`,
-    description: `Book a consultation at ${site.name}, ${site.area}, Bengaluru. Open daily 11 AM – 9:30 PM. Call or WhatsApp ${site.phoneDisplay}.`,
+    description: `Book a consultation at ${site.name}, ${site.area}, Bengaluru. Mon–Sat 10:30 AM–9:30 PM, Sun till 7:30 PM. Call or WhatsApp ${site.phoneDisplay}.`,
     url: "/contact",
   },
 };
@@ -48,7 +48,7 @@ export default function ContactPage() {
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue">Mahalakshmi Layout, Bengaluru</p>
             <h1 className="mt-3 text-4xl font-bold md:text-5xl">Book Your Consultation</h1>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-muted">
-              Limited appointments available daily — open 11 AM to 9:30 PM. We confirm on WhatsApp.
+              Limited appointments available daily — open till 9:30 PM. We confirm on WhatsApp.
             </p>
           </div>
         </div>
@@ -84,7 +84,16 @@ export default function ContactPage() {
               </li>
               <li>
                 <strong className="block text-navy mb-1">Hours</strong>
-                <span className="text-muted">11:00 AM – 9:30 PM, Monday to Sunday</span>
+                <table className="text-muted text-xs mt-1 border-separate" style={{borderSpacing: "0 2px"}}>
+                  <tbody>
+                    <tr><td className="pr-4 font-medium text-navy-soft">Mon, Wed</td><td>11:00 AM – 9:30 PM</td></tr>
+                    <tr><td className="pr-4 font-medium text-navy-soft">Tuesday</td><td>10:00 AM – 9:30 PM</td></tr>
+                    <tr><td className="pr-4 font-medium text-navy-soft">Thu</td><td>11:00 AM – 1:30 PM &amp; 4:30 – 9:30 PM</td></tr>
+                    <tr><td className="pr-4 font-medium text-navy-soft">Fri</td><td>10:30 AM – 1:30 PM &amp; 4:30 – 9:30 PM</td></tr>
+                    <tr><td className="pr-4 font-medium text-navy-soft">Saturday</td><td>10:30 AM – 9:30 PM</td></tr>
+                    <tr><td className="pr-4 font-medium text-navy-soft">Sunday</td><td>11:00 AM – 7:30 PM</td></tr>
+                  </tbody>
+                </table>
               </li>
               <li>
                 <strong className="block text-navy mb-1">Email</strong>
