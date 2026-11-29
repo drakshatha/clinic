@@ -78,6 +78,44 @@ export default async function HomePage() {
       <HomeBooking />
       <AppDownloadStrip />
       <FaqSection items={faqItems} />
+      {/* Location strip — geographic signal for local pack */}
+      <section className="border-t border-line bg-bg-soft py-10">
+        <div className="mx-auto w-[min(1120px,calc(100%-2rem))]">
+          <div className="grid gap-6 md:grid-cols-2 items-center">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue mb-2">Find Us</p>
+              <h2 className="text-2xl font-bold text-navy mb-3">Mahalakshmi Layout, Bengaluru</h2>
+              <address className="not-italic text-sm text-muted leading-relaxed mb-4">
+                K M Arcade, opp. Swimming Pool &amp; Bus Stop,<br />
+                next to Buddha Statue, Mahalakshmi Layout,<br />
+                Bengaluru, Karnataka 560096
+              </address>
+              <p className="text-sm text-muted mb-1">🕐 Open daily 11 AM – 9:30 PM</p>
+              <p className="text-sm text-muted mb-4">📍 Near Mahalakshmi Metro Station</p>
+              <a
+                href="https://www.google.com/maps/search/Akshatha+Dental+Clinic+Mahalakshmi+Layout+Bengaluru"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-blue hover:underline"
+              >
+                Get directions on Google Maps →
+              </a>
+            </div>
+            <div className="rounded-2xl overflow-hidden shadow-[var(--shadow)] h-[280px]">
+              <iframe
+                src="https://maps.google.com/maps?q=Akshatha+Dental+Clinic+KM+Arcade+Mahalakshmi+Layout+Bengaluru&z=15&output=embed"
+                width="100%"
+                height="280"
+                style={{ border: 0 }}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Akshatha Dental Clinic — Mahalakshmi Layout, Bengaluru"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
       <CtaBand />
     </>
   );
