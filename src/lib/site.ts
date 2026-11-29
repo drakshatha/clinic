@@ -115,7 +115,7 @@ export const services: Service[] = [
   },
   {
     slug: "dental-implants",
-    title: "Dental Implants",
+    title: "Dental Implants in Bengaluru",
     shortTitle: "Implants",
     summary:
       "Permanent, natural-looking tooth replacement with titanium implants and custom crowns.",
@@ -279,7 +279,7 @@ export const services: Service[] = [
   },
   {
     slug: "cosmetic-smile-makeover",
-    title: "Cosmetic Smile Makeover",
+    title: "Cosmetic Smile Makeover in Bengaluru",
     shortTitle: "Smile Makeover",
     summary:
       "A personalized blend of veneers, whitening, and restorative care for a confident smile.",

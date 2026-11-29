@@ -101,8 +101,8 @@ const clinicSchema = {
   },
   aggregateRating: {
     "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "50",
+    ratingValue: site.rating,
+    reviewCount: String(site.reviewCount),
     bestRating: "5",
     worstRating: "1",
   },
