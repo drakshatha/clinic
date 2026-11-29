@@ -16,8 +16,8 @@ export const site = {
   closeHour: 21,
   yearsExperience: 11,
   patientsServed: "1000+",
-  rating: "4.9",
-  reviewCount: 50,
+  rating: "4.8",
+  reviewCount: 87,
   url: "https://drakshatha.in",
   // Direct write-review link (confirmed from Google Business Profile)
   googleReviewUrl: "https://g.page/r/CcptNvhnF_qkEBE/review",

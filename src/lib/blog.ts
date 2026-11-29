@@ -874,6 +874,75 @@ export const blogPosts: BlogPost[] = [
 <p>If you have questions about a dental treatment or want to understand your options, we are available daily from 11 AM to 9:30 PM at Mahalakshmi Layout, Bengaluru. Call +91 63643 49943 or book an appointment online.</p>
     `.trim(),
   },
+
+  {
+    slug: "prosthodontist-dental-implants-bengaluru",
+    title: "Prosthodontist vs Dental Clinic for Implants in Bengaluru — What's the Difference?",
+    description:
+      "Planning dental implants in Bengaluru and not sure whether to see a prosthodontist or a general dental clinic? Here's what the qualification difference means for your treatment outcome.",
+    publishedAt: "2026-11-28",
+    readingMinutes: 6,
+    category: "Patient Guide",
+    relatedService: "dental-implants",
+    keywords: [
+      "prosthodontist for dental implants bangalore",
+      "best dentist for dental implants bengaluru",
+      "implant specialist bangalore",
+      "prosthodontist dental implants bengaluru",
+      "MDS implant specialist bengaluru",
+      "dental implant specialist mahalakshmi layout",
+    ],
+    content: `
+<p class="lead">Bengaluru has no shortage of dental clinics offering implants. But the qualification of the person placing and restoring your implant varies considerably — from a general BDS dentist to an MDS-qualified prosthodontist with post-graduate specialist training in exactly this work. For a procedure that involves surgery, bone integration, and a permanent prosthetic, that difference matters.</p>
+
+<h2>Who Places Dental Implants in India?</h2>
+<p>In India, dental implants can legally be placed by any registered dentist — whether a BDS (general dentist) or an MDS (specialist). However, the depth of training is not the same:</p>
+<ul>
+  <li><strong>BDS (Bachelor of Dental Surgery)</strong> — a 5-year undergraduate degree covering general dentistry. Many general dentists perform routine single implants competently, often after a short implant-training course.</li>
+  <li><strong>MDS Prosthodontist (Master of Dental Surgery — Prosthodontics)</strong> — a 5-year BDS followed by a further 3-year post-graduate specialist degree focused entirely on restoring and replacing teeth. The curriculum includes implant planning, bone biology, prosthetic design, bite mechanics, and managing failed or complex cases.</li>
+</ul>
+<p>The distinction is not about who can do the surgery — it's about who has the training to plan the full treatment correctly, design the crown to fit your bite, and handle the range of complications that arise in real cases.</p>
+
+<h2>What a Prosthodontist Does That a General Dental Clinic May Not</h2>
+<h3>Treatment Planning Before the First Cut</h3>
+<p>A prosthodontist's training centres on the relationship between the implant, the final crown, and your existing bite. The position of the implant in the bone must anticipate the angulation, loading, and aesthetics of the crown that will sit on top. When this planning is done by a generalist, the implant is sometimes placed correctly for surgery but suboptimally for the prosthetic — leading to crown-access problems or a compromised aesthetic result.</p>
+
+<h3>CBCT-Based Bone Assessment</h3>
+<p>A CBCT (3D cone beam CT) scan shows the precise bone volume, nerve location, and sinus proximity at the implant site. A prosthodontist uses this scan not just to place the fixture, but to design the entire restorative plan — identifying whether a bone graft is needed and what implant dimensions give the best long-term stability.</p>
+
+<h3>Multi-Implant and Full-Arch Cases</h3>
+<p>Replacing a single tooth is different from replacing four, six, or a full arch. Full-arch implant restorations (All-on-4, All-on-6) require establishing a new bite relationship from scratch — the vertical dimension, the arch form, the occlusion. This is core prosthodontic training. A multi-speciality clinic that offers full-arch implants will typically involve a prosthodontist for the planning phase even if the surgical placement is done by an oral surgeon.</p>
+
+<h3>Managing Failed or Revised Implants</h3>
+<p>When an implant fails — whether from early osseointegration failure, crown fracture, or bone loss around an integrated implant — the assessment and re-treatment plan require understanding why it failed. A prosthodontist's training specifically covers case analysis and revision planning.</p>
+
+<h2>What to Ask Any Implant Provider in Bengaluru</h2>
+<p>Before committing to an implant at any clinic, ask these questions directly:</p>
+<ol>
+  <li><strong>What is the treating doctor's qualification?</strong> — BDS or MDS? If MDS, in which specialisation?</li>
+  <li><strong>Will a CBCT scan be done before treatment planning?</strong> — An X-ray alone is insufficient for implant planning. A 3D scan should be standard for any implant case.</li>
+  <li><strong>Who designs and places the crown?</strong> — In some clinics, the implant is placed by one doctor and the crown is made by another. Understanding the handover point matters for accountability.</li>
+  <li><strong>What implant brand and system is used?</strong> — Established systems (Straumann, Nobel Biocare, Osstem, Adin) have documented long-term data. Ask to see the implant components in the box before placement.</li>
+  <li><strong>What happens if the implant fails?</strong> — A transparent answer about re-treatment policy tells you something about how the provider handles accountability.</li>
+</ol>
+
+<h2>When a General Dentist Is Appropriate for Implants</h2>
+<p>To be clear: general dentists perform single-implant placements successfully every day. If you have a single missing tooth, good bone volume, no systemic complications, and straightforward anatomy — a skilled general dentist with implant training may be entirely appropriate.</p>
+<p>Specialist oversight adds the most value in these situations:</p>
+<ul>
+  <li>Multiple missing teeth requiring coordinated implant placement</li>
+  <li>Full-arch rehabilitation (All-on-4 or All-on-6)</li>
+  <li>Bone grafting or sinus lift required before implant placement</li>
+  <li>Previously failed implant or crown needing re-treatment</li>
+  <li>Severely worn or damaged remaining teeth alongside implants</li>
+  <li>Complex aesthetic goals where the implant crown must match and integrate with surrounding restorations</li>
+</ul>
+
+<h2>Dental Implants at Akshatha Dental Clinic, Bengaluru</h2>
+<p>Dr. Akshatha V is an MDS Prosthodontist at Akshatha Dental Clinic in Mahalakshmi Layout, Bengaluru, with over 11 years of specialist practice in dental implants, crowns, and full-mouth rehabilitation. All implant cases at the clinic are planned with CBCT imaging and include a written treatment plan with itemised costs before any procedure begins.</p>
+<p>Consultations are available daily 11 AM – 9:30 PM. Call <a href="tel:+916364349943">+91 63643 49943</a> or <a href="/contact#book">book online</a>.</p>
+    `.trim(),
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
