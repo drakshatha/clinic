@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "80e5f24e-7a24-494b-8c1f-fafef8c3fcc0"
+      }
+    },
+    "android": {
+      "package": "com.drakshatha.akshathaprosthodontist"
+    }
+  }
+}
