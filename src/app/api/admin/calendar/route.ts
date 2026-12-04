@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireStaff } from "@/lib/auth";
 import { getCalendarSlots } from "@/lib/db";
-import { generateDaySlots } from "@/lib/slots";
+import { generateAllSlots, isWithinClinicHours, getClinicClosedReason } from "@/lib/slots";
 import { todayIst } from "@/lib/time";
 
 export async function GET(request: Request) {
@@ -16,19 +16,27 @@ export async function GET(request: Request) {
   }
 
   const { leads, blocked } = await getCalendarSlots(date);
-  const allTimes = generateDaySlots(date);
+  const allTimes = generateAllSlots(); // all 48 half-hour slots
 
   const bookedMap = new Map(leads.map((l) => [l.slotTime, l]));
   const blockedSet = new Set(blocked.map((b) => b.time));
   const blockedReasonMap = new Map(blocked.map((b) => [b.time, b.reason]));
 
   const slots = allTimes.map((time) => {
+    // Priority: booked > manually blocked > clinic closed > free
     if (bookedMap.has(time)) {
       const l = bookedMap.get(time)!;
       return { time, state: "booked" as const, lead: l };
     }
     if (blockedSet.has(time)) {
       return { time, state: "blocked" as const, reason: blockedReasonMap.get(time) || "" };
+    }
+    if (!isWithinClinicHours(date, time)) {
+      return {
+        time,
+        state: "closed" as const,
+        reason: getClinicClosedReason(date, time),
+      };
     }
     return { time, state: "free" as const };
   });

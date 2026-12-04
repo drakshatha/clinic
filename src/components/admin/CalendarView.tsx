@@ -10,7 +10,8 @@ type SlotBooked = {
   state: "booked";
   lead: { id: string; name: string; phone: string; treatment: string; status: string };
 };
-type Slot = SlotFree | SlotBlocked | SlotBooked;
+type SlotClosed = { time: string; state: "closed"; reason: "clinic_closed" | "lunch_break" };
+type Slot = SlotFree | SlotBlocked | SlotBooked | SlotClosed;
 
 type ViewMode = "day" | "month";
 
@@ -78,9 +79,9 @@ export function CalendarView() {
   const [busyTime, setBusyTime] = useState<string | null>(null);
   const [blockingDay, setBlockingDay] = useState(false);
 
-  const todayDate = new Date(`${date}T12:00:00+05:30`);
-  const [viewYear, setViewYear] = useState(todayDate.getFullYear());
-  const [viewMonth, setViewMonth] = useState(todayDate.getMonth());
+  const initDate = new Date(`${todayStr()}T12:00:00+05:30`);
+  const [viewYear, setViewYear] = useState(initDate.getFullYear());
+  const [viewMonth, setViewMonth] = useState(initDate.getMonth());
 
   async function load(d: string) {
     setLoading(true);
@@ -129,7 +130,7 @@ export function CalendarView() {
   async function blockWholeDay() {
     const freeSlots = slots.filter((s) => s.state === "free");
     if (freeSlots.length === 0) return;
-    const reason = prompt(`Block all ${freeSlots.length} free slots on ${formatDateLabel(date)}? Enter reason (or press OK to leave blank):`) ?? null;
+    const reason = prompt(`Block all ${freeSlots.length} free slots on ${formatDateLabel(date)}? Enter reason:`) ?? null;
     if (reason === null) return;
     setBlockingDay(true);
     try {
@@ -168,27 +169,25 @@ export function CalendarView() {
     setViewMode("day");
   }
 
+  // role string from API may be capitalised differently
+  const isDoctor = role.toLowerCase() === "doctor";
+  const today = todayStr();
+
   const free = slots.filter((s) => s.state === "free").length;
   const booked = slots.filter((s) => s.state === "booked").length;
   const blocked = slots.filter((s) => s.state === "blocked").length;
-  const today = todayStr();
-  const isDoctor = role === "doctor";
 
   return (
     <div>
-      {/* Header row */}
+      {/* Header */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-navy">Calendar</h1>
-          {viewMode === "day" && (
-            <p className="text-xs text-muted mt-0.5">{formatDateLabel(date)}</p>
-          )}
-          {viewMode === "month" && (
-            <p className="text-xs text-muted mt-0.5">{getMonthLabel(viewYear, viewMonth)}</p>
-          )}
+          <p className="text-xs text-muted mt-0.5">
+            {viewMode === "day" ? formatDateLabel(date) : getMonthLabel(viewYear, viewMonth)}
+          </p>
         </div>
         <div className="flex items-center gap-2">
-          {/* View toggle */}
           <div className="flex rounded-xl border border-line overflow-hidden text-xs font-semibold">
             <button
               onClick={() => setViewMode("day")}
@@ -203,7 +202,6 @@ export function CalendarView() {
               Month
             </button>
           </div>
-          {/* Date picker (day mode only) */}
           {viewMode === "day" && (
             <input
               type="date"
@@ -218,39 +216,17 @@ export function CalendarView() {
       {/* ── MONTH VIEW ─────────────────────────────────────────────────── */}
       {viewMode === "month" && (
         <div>
-          {/* Month navigation */}
           <div className="mb-4 flex items-center gap-2">
-            <button
-              onClick={prevMonth}
-              className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold text-navy hover:border-blue hover:text-blue transition-colors"
-            >
-              ← Prev
-            </button>
-            <button
-              onClick={() => { const n = new Date(); setViewYear(n.getFullYear()); setViewMonth(n.getMonth()); }}
-              className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold text-navy hover:border-blue hover:text-blue transition-colors"
-            >
-              This month
-            </button>
-            <button
-              onClick={nextMonth}
-              className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold text-navy hover:border-blue hover:text-blue transition-colors"
-            >
-              Next →
-            </button>
+            <button onClick={prevMonth} className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold text-navy hover:border-blue hover:text-blue transition-colors">← Prev</button>
+            <button onClick={() => { const n = new Date(); setViewYear(n.getFullYear()); setViewMonth(n.getMonth()); }} className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold text-navy hover:border-blue hover:text-blue transition-colors">This month</button>
+            <button onClick={nextMonth} className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold text-navy hover:border-blue hover:text-blue transition-colors">Next →</button>
           </div>
-
-          {/* Calendar grid */}
           <div className="rounded-2xl border border-line overflow-hidden">
-            {/* Day-of-week header */}
             <div className="grid grid-cols-7 bg-bg-soft border-b border-line">
               {DOW_LABELS.map((d) => (
-                <div key={d} className="py-2 text-center text-[11px] font-bold text-muted uppercase tracking-wider">
-                  {d}
-                </div>
+                <div key={d} className="py-2 text-center text-[11px] font-bold text-muted uppercase tracking-wider">{d}</div>
               ))}
             </div>
-            {/* Weeks */}
             {getMonthGrid(viewYear, viewMonth).map((week, wi) => (
               <div key={wi} className="grid grid-cols-7 border-b border-line last:border-b-0">
                 {week.map((day, di) => {
@@ -262,13 +238,9 @@ export function CalendarView() {
                     <button
                       key={di}
                       onClick={() => selectDayFromMonth(day)}
-                      className={`min-h-[52px] p-2 text-left transition-colors hover:bg-blue/5 border-r border-line last:border-r-0 ${
-                        isSelected ? "bg-blue/10" : ""
-                      } ${isPast ? "opacity-50" : ""}`}
+                      className={`min-h-[52px] p-2 text-left transition-colors hover:bg-blue/5 border-r border-line last:border-r-0 ${isSelected ? "bg-blue/10" : ""} ${isPast ? "opacity-50" : ""}`}
                     >
-                      <span className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-sm font-semibold ${
-                        isToday ? "bg-blue text-white" : isSelected ? "text-blue" : "text-navy"
-                      }`}>
+                      <span className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-sm font-semibold ${isToday ? "bg-blue text-white" : isSelected ? "text-blue" : "text-navy"}`}>
                         {parseInt(day.split("-")[2], 10)}
                       </span>
                     </button>
@@ -284,38 +256,21 @@ export function CalendarView() {
       {/* ── DAY VIEW ───────────────────────────────────────────────────── */}
       {viewMode === "day" && (
         <>
-          {/* Prev / Today / Next */}
           <div className="mb-4 flex flex-wrap gap-2">
-            <button
-              onClick={() => setDate(addDays(date, -1))}
-              className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold text-navy hover:border-blue hover:text-blue transition-colors"
-            >
-              ← Prev day
-            </button>
-            <button
-              onClick={() => setDate(todayStr())}
-              className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold text-navy hover:border-blue hover:text-blue transition-colors"
-            >
-              Today
-            </button>
-            <button
-              onClick={() => setDate(addDays(date, 1))}
-              className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold text-navy hover:border-blue hover:text-blue transition-colors"
-            >
-              Next day →
-            </button>
+            <button onClick={() => setDate(addDays(date, -1))} className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold text-navy hover:border-blue hover:text-blue transition-colors">← Prev day</button>
+            <button onClick={() => setDate(todayStr())} className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold text-navy hover:border-blue hover:text-blue transition-colors">Today</button>
+            <button onClick={() => setDate(addDays(date, 1))} className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold text-navy hover:border-blue hover:text-blue transition-colors">Next day →</button>
             {isDoctor && free > 0 && (
               <button
                 onClick={blockWholeDay}
                 disabled={blockingDay}
                 className="rounded-full border border-red-300 px-4 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50 transition-colors"
               >
-                {blockingDay ? "Blocking…" : `Block entire day (${free} free slots)`}
+                {blockingDay ? "Blocking…" : `Block entire day (${free} slots)`}
               </button>
             )}
           </div>
 
-          {/* Summary pills */}
           <div className="mb-4 flex flex-wrap gap-2 text-xs font-semibold">
             <span className="rounded-full bg-green-100 px-3 py-1 text-green-800">{free} free</span>
             <span className="rounded-full bg-amber-100 px-3 py-1 text-amber-800">{booked} booked</span>
@@ -326,15 +281,13 @@ export function CalendarView() {
 
           {loading ? (
             <div className="py-12 text-center text-sm text-muted">Loading…</div>
-          ) : slots.length === 0 ? (
-            <div className="py-12 text-center text-sm text-muted">No slots for this day.</div>
           ) : (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {slots.map((slot) => (
                 <SlotCard
                   key={slot.time}
                   slot={slot}
-                  role={role}
+                  isDoctor={isDoctor}
                   busy={busyTime === slot.time}
                   onBlock={() => blockSlot(slot.time)}
                   onUnblock={() => unblockSlot(slot.time)}
@@ -350,18 +303,26 @@ export function CalendarView() {
 
 function SlotCard({
   slot,
-  role,
+  isDoctor,
   busy,
   onBlock,
   onUnblock,
 }: {
   slot: Slot;
-  role: string;
+  isDoctor: boolean;
   busy: boolean;
   onBlock: () => void;
   onUnblock: () => void;
 }) {
-  const isDoctor = role === "doctor";
+  if (slot.state === "closed") {
+    const label = slot.reason === "lunch_break" ? "🍽 Lunch break" : "🔕 Clinic closed";
+    return (
+      <div className="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/60 px-3 py-2">
+        <span className="text-xs font-semibold text-gray-400">{slot.time}</span>
+        <span className="text-[10px] font-medium text-gray-300">{label}</span>
+      </div>
+    );
+  }
 
   if (slot.state === "booked") {
     return (

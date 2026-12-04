@@ -43,6 +43,36 @@ export function generateDaySlots(date: string): string[] {
   return slots;
 }
 
+// All 48 half-hour slots across 24 hours — used by admin calendar view
+export function generateAllSlots(): string[] {
+  const slots: string[] = [];
+  for (let t = 0; t < 24 * 60; t += 30) {
+    slots.push(minutesToLabel(t));
+  }
+  return slots;
+}
+
+export function isWithinClinicHours(date: string, timeLabel: string): boolean {
+  const ranges = getDayRanges(date);
+  const mins = labelToMinutes(timeLabel);
+  if (mins < 0) return false;
+  return ranges.some(({ start, end }) => mins >= start && mins <= end);
+}
+
+export function getClinicClosedReason(
+  date: string,
+  timeLabel: string
+): "clinic_closed" | "lunch_break" {
+  const ranges = getDayRanges(date);
+  if (ranges.length <= 1) return "clinic_closed";
+  const mins = labelToMinutes(timeLabel);
+  const minOpen = Math.min(...ranges.map((r) => r.start));
+  const maxClose = Math.max(...ranges.map((r) => r.end));
+  // Between first open and last close but not in any range → it's a gap (Thursday lunch)
+  if (mins > minOpen && mins < maxClose) return "lunch_break";
+  return "clinic_closed";
+}
+
 function labelToMinutes(label: string) {
   const match = label.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
   if (!match) return -1;
