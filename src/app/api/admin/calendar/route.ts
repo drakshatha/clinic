@@ -16,7 +16,7 @@ export async function GET(request: Request) {
   }
 
   const { leads, blocked } = await getCalendarSlots(date);
-  const allTimes = generateDaySlots();
+  const allTimes = generateDaySlots(date);
 
   const bookedMap = new Map(leads.map((l) => [l.slotTime, l]));
   const blockedSet = new Set(blocked.map((b) => b.time));

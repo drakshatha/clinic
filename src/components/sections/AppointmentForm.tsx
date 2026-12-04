@@ -43,6 +43,11 @@ export function AppointmentForm() {
 
   async function sendOtp() {
     setMessage("");
+    if (!slotTime) {
+      setStatus("error");
+      setMessage("Please select a time slot before sending OTP.");
+      return;
+    }
     if (!phone.trim()) {
       setStatus("error");
       setMessage("Enter phone number first.");
@@ -262,8 +267,8 @@ export function AppointmentForm() {
         </label>
 
         <div className="grid gap-1.5 text-sm font-semibold text-navy">
-          Available time slots *
-          <div className="grid max-h-36 grid-cols-3 gap-2 overflow-y-auto rounded-xl border border-line p-2">
+          Time slot * <span className="text-xs font-normal text-muted">(required)</span>
+          <div className={`grid max-h-36 grid-cols-3 gap-2 overflow-y-auto rounded-xl border p-2 ${slotTime ? "border-line" : "border-amber-300 bg-amber-50/40"}`}>
             {slots.length === 0 ? (
               <p className="col-span-3 p-2 text-xs font-medium text-muted">
                 No open slots this day — try another date.

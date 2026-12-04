@@ -1,6 +1,5 @@
 import { isSlotTaken } from "@/lib/db";
 import { nowIstParts, todayIst } from "@/lib/time";
-import { site } from "@/lib/site";
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
@@ -14,12 +13,32 @@ export function minutesToLabel(totalMins: number) {
   return `${h12}:${pad(m)} ${ampm}`;
 }
 
-export function generateDaySlots() {
-  const start = site.openHour * 60;
-  const end = site.closeHour * 60 + 30; // 9:30 PM
+type SlotRange = { start: number; end: number };
+
+// Returns time ranges (minutes since midnight) for the given date in IST
+function getDayRanges(date: string): SlotRange[] {
+  const dow = new Date(`${date}T12:00:00+05:30`).getDay(); // 0=Sun
+  switch (dow) {
+    case 0: return [{ start: 720, end: 1170 }];           // Sun  12:00 PM – 7:30 PM
+    case 1: case 3: case 5:
+      return [{ start: 660, end: 1290 }];                  // Mon/Wed/Fri  11:00 AM – 9:30 PM
+    case 2: return [{ start: 600, end: 1290 }];            // Tue  10:00 AM – 9:30 PM
+    case 4: return [                                       // Thu  11:00 AM – 1:30 PM & 4:30 PM – 9:30 PM
+      { start: 660, end: 810 },
+      { start: 990, end: 1290 },
+    ];
+    case 6: return [{ start: 630, end: 1290 }];            // Sat  10:30 AM – 9:30 PM
+    default: return [{ start: 660, end: 1290 }];
+  }
+}
+
+export function generateDaySlots(date: string): string[] {
+  const ranges = getDayRanges(date);
   const slots: string[] = [];
-  for (let t = start; t < end; t += 30) {
-    slots.push(minutesToLabel(t));
+  for (const { start, end } of ranges) {
+    for (let t = start; t <= end; t += 30) {
+      slots.push(minutesToLabel(t));
+    }
   }
   return slots;
 }
@@ -48,7 +67,7 @@ export async function getSlotsForDate(date: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     throw new Error("Invalid date");
   }
-  const times = generateDaySlots();
+  const times = generateDaySlots(date);
   const results = await Promise.all(
     times.map(async (time) => {
       const past = isPastSlot(date, time);
