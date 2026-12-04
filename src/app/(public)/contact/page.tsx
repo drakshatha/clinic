@@ -8,8 +8,8 @@ import { AppointmentForm } from "@/components/sections/AppointmentForm";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
-  title: `Book Appointment | Prosthodontist in Mahalakshmi Layout, Bengaluru`,
-  description: `Book a dental consultation with Dr. Akshatha V, MDS Prosthodontist in Mahalakshmi Layout, Bengaluru. Call ${site.phoneDisplay} or request an appointment online. Mon–Sat 10:30 AM–9:30 PM, Sun till 7:30 PM.`,
+  title: `Book Appointment | ${site.rating}★ Dental Clinic, Mahalakshmi Layout Bengaluru`,
+  description: `Book a consultation with Dr. Akshatha V, MDS Prosthodontist, Mahalakshmi Layout, Bengaluru. Open evenings till 9:30 PM — Mon–Sat, and 7:30 PM on Sundays. ${site.rating}★ Google rating. Call or WhatsApp to confirm.`,
   alternates: { canonical: "/contact" },
   openGraph: {
     title: `Contact & Book Appointment | ${site.name}, Bengaluru`,

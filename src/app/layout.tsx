@@ -20,10 +20,10 @@ const lato = Lato({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Prosthodontist in Bengaluru | ${site.doctor}`,
+    default: `Prosthodontist in Mahalakshmi Layout, Bengaluru | ${site.doctor}`,
     template: `%s | ${site.shortName}`,
   },
-  description: `${site.doctor} — MDS Prosthodontist in ${site.area}, ${site.city}. Expert in dental implants, crowns, dentures & smile makeovers. Book a consultation.`,
+  description: `${site.doctor}, MDS Prosthodontist in Mahalakshmi Layout, Bengaluru. Dental implants, full mouth rehabilitation, crowns & smile makeovers. Open evenings till 9:30 PM. ${site.rating}★ rated. Book a consultation.`,
   keywords: [
     "prosthodontist in Bengaluru",
     "prosthodontist Mahalakshmi Layout",
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
     canonical: site.url,
   },
   openGraph: {
-    title: `Prosthodontist in Bengaluru | ${site.doctor}`,
-    description: `Expert dental implants, full mouth rehabilitation, crowns, dentures & smile makeovers by ${site.doctor}, MDS Prosthodontist in ${site.area}, ${site.city}.`,
+    title: `Prosthodontist in Mahalakshmi Layout, Bengaluru | ${site.doctor}`,
+    description: `Expert dental implants, full mouth rehabilitation, crowns, dentures & smile makeovers by ${site.doctor}, MDS Prosthodontist in ${site.area}, ${site.city}. Open evenings till 9:30 PM.`,
     url: site.url,
     siteName: site.name,
     images: [
@@ -62,8 +62,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Prosthodontist in Bengaluru | ${site.doctor}`,
-    description: `Expert dental implants, full mouth rehabilitation, crowns & smile makeovers in ${site.area}, ${site.city}.`,
+    title: `Prosthodontist in Mahalakshmi Layout, Bengaluru | ${site.doctor}`,
+    description: `Expert dental implants, full mouth rehabilitation, crowns & smile makeovers in ${site.area}, ${site.city}. Open evenings till 9:30 PM.`,
     images: ["/images/family-smile-consultation.jpg"],
   },
   robots: {

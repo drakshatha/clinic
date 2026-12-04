@@ -32,8 +32,8 @@ const seoMeta: Record<string, { title: string; description: string }> = {
     description: `Dentures in Bengaluru from ₹15,000 — complete, partial, and implant-supported options by Dr. Akshatha V, MDS Prosthodontist, Mahalakshmi Layout. Custom-fitted for comfort, natural appearance, and confident eating.`,
   },
   "cosmetic-smile-makeover": {
-    title: `Smile Makeover in Bengaluru | Cosmetic Dental Specialist — ${site.doctor}`,
-    description: `Cosmetic smile makeover in Bengaluru by Dr. Akshatha V, MDS Prosthodontist. Personalised plans combining veneers, crowns, whitening and restorative care for a confident, natural-looking smile.`,
+    title: `Smile Makeover & Smile Correction in Bengaluru | MDS Prosthodontist`,
+    description: `Smile makeover and smile correction in Bengaluru by Dr. Akshatha V, MDS Prosthodontist, Mahalakshmi Layout. Veneers from ₹12,000/tooth, composite bonding from ₹3,000/tooth. Book a smile consultation today.`,
   },
 };
 
