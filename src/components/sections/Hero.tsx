@@ -18,15 +18,16 @@ export function Hero({
 
         {/* ── Left: copy ── */}
         <div className="animate-fade-up flex flex-col justify-center">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-blue">
-            MDS Prosthodontist · {site.city}
-          </p>
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-blue/10 px-4 py-1.5">
+            <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
+            <span className="text-xs font-bold text-blue">Open till 9:30 PM · Sundays too</span>
+          </div>
           <h1 className="max-w-xl text-4xl font-bold leading-[1.1] text-navy md:text-5xl lg:text-[3.25rem]">
-            Prosthodontist in Mahalakshmi Layout, Bengaluru
+            Dental Clinic in Mahalakshmi Layout, Bengaluru
           </h1>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
             Dental implants, full mouth rehabilitation, crowns, dentures & cosmetic smile
-            makeovers — precision care that restores function and confidence.
+            makeovers — specialist prosthodontic care by Dr. Akshatha V (MDS).
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -38,7 +39,7 @@ export function Hero({
             {[
               `${yearsExperience}+ Years Experience`,
               `${patientsServed} Happy Patients`,
-              "US-Grade Technology",
+              "5 min from Metro",
             ].map((item) => (
               <div
                 key={item}
@@ -71,8 +72,8 @@ export function Hero({
           </div>
         </div>
 
-        {/* ── Right: image — fills full height of left column ── */}
-        <div className="animate-fade-up h-full" style={{ animationDelay: "120ms" }}>
+        {/* ── Right: image — no opacity animation so LCP is not delayed ── */}
+        <div className="h-full">
           <div className="relative h-full overflow-hidden rounded-[28px] shadow-[var(--shadow)] min-h-[260px] md:min-h-[380px] lg:min-h-[520px]">
             <Image
               src="/images/family-smile-consultation.jpg"

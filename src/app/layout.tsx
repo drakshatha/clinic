@@ -206,8 +206,6 @@ export default function RootLayout({
   return (
     <html lang="en-IN" className={`${manrope.variable} ${lato.variable} h-full`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* Google Analytics 4 — active once NEXT_PUBLIC_GA_ID env var is set */}
         {GA_ID && (
           <>
