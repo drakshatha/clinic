@@ -112,6 +112,8 @@ export const services: Service[] = [
       "bruxism treatment Bengaluru",
       "bite reconstruction Bengaluru",
       "full mouth rehab Mahalakshmi Layout",
+      "full mouth rehabilitation Yeshwantpur",
+      "full mouth rehab Nandini Layout",
     ],
   },
   {
@@ -188,6 +190,9 @@ export const services: Service[] = [
       "zirconia implant crown Bengaluru",
       "osseointegration implant Bengaluru",
       "CBCT implant planning Bengaluru",
+      "dental implants Yeshwantpur",
+      "dental implants Peenya",
+      "implant dentist near Kurubarahalli",
     ],
   },
   {

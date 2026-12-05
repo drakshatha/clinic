@@ -121,7 +121,8 @@ export default function ContactPage() {
               <p className="text-xs text-muted leading-relaxed">
                 Located in <strong className="text-navy">Mahalakshmi Layout</strong>, a short drive from
                 Rajajinagar Metro Station. Opposite the swimming pool &amp; bus stop, next to the Buddha statue.
-                Easily accessible from Rajajinagar, Malleshwaram, Basaveshwaranagar, Yeshwanthpur, and Vijayanagar.
+                Easily accessible from Rajajinagar, Malleshwaram, Basaveshwaranagar, Yeshwanthpur, Vijayanagar,
+                Nandini Layout, Peenya, Saraswati Nagar, Kurubarahalli, and Saraswatipura.
               </p>
             </div>
 
@@ -130,7 +131,8 @@ export default function ContactPage() {
               <h3 className="font-semibold text-navy mb-2 text-sm">Patients Visit From</h3>
               <p className="text-xs text-muted leading-relaxed">
                 Mahalakshmi Layout · Rajajinagar · Malleshwaram · Basaveshwaranagar ·
-                Vijayanagar · Yeshwanthpur · Sadashivanagar · Mathikere · Nagarbhavi and across Bengaluru.
+                Vijayanagar · Yeshwanthpur · Nandini Layout · Peenya · Saraswati Nagar ·
+                Kurubarahalli · Saraswatipura · Sadashivanagar · Mathikere · Nagarbhavi and across Bengaluru.
               </p>
             </div>
 
