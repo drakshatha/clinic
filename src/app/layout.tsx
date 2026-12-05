@@ -20,10 +20,10 @@ const lato = Lato({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Prosthodontist in Mahalakshmi Layout, Bengaluru | ${site.doctor}`,
+    default: `Dental Clinic, Mahalakshmi Layout, Bengaluru | ${site.doctor}`,
     template: `%s | ${site.shortName}`,
   },
-  description: `${site.doctor}, MDS Prosthodontist in Mahalakshmi Layout, Bengaluru. Dental implants, full mouth rehabilitation, crowns & smile makeovers. Open evenings till 9:30 PM. ${site.rating}★ rated. Book a consultation.`,
+  description: `Top-rated dental clinic near Mahalakshmi Metro, Bengaluru. Dental implants, full mouth rehabilitation, crowns & smile makeovers by Dr. Akshatha V (MDS Prosthodontist). Open evenings till 9:30 PM & Sundays. ${site.rating}★ rated.`,
   keywords: [
     "prosthodontist in Bengaluru",
     "prosthodontist Mahalakshmi Layout",
@@ -52,8 +52,8 @@ export const metadata: Metadata = {
     canonical: site.url,
   },
   openGraph: {
-    title: `Prosthodontist in Mahalakshmi Layout, Bengaluru | ${site.doctor}`,
-    description: `Expert dental implants, full mouth rehabilitation, crowns, dentures & smile makeovers by ${site.doctor}, MDS Prosthodontist in ${site.area}, ${site.city}. Open evenings till 9:30 PM.`,
+    title: `Dental Clinic in Mahalakshmi Layout, Bengaluru | ${site.doctor}`,
+    description: `Top-rated dental clinic near Mahalakshmi Metro — implants, smile makeovers, crowns & full mouth rehabilitation by Dr. Akshatha V (MDS Prosthodontist). Open evenings till 9:30 PM.`,
     url: site.url,
     siteName: site.name,
     images: [
@@ -69,8 +69,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Prosthodontist in Mahalakshmi Layout, Bengaluru | ${site.doctor}`,
-    description: `Expert dental implants, full mouth rehabilitation, crowns & smile makeovers in ${site.area}, ${site.city}. Open evenings till 9:30 PM.`,
+    title: `Dental Clinic in Mahalakshmi Layout, Bengaluru | ${site.doctor}`,
+    description: `Top-rated dental clinic near Mahalakshmi Metro — implants, smile makeovers, crowns & full mouth rehabilitation in Bengaluru. Open evenings till 9:30 PM.`,
     images: ["/images/family-smile-consultation.jpg"],
   },
   robots: {

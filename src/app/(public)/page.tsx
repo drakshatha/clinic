@@ -17,12 +17,12 @@ import { getSiteStats } from "@/lib/site-settings";
 import { getGoogleReviews } from "@/lib/google-reviews";
 
 export const metadata: Metadata = {
-  title: `Prosthodontist in Bengaluru | Dental Implants & Full Mouth Rehabilitation | ${site.doctor}`,
-  description: `${site.doctor}, MDS Prosthodontist in ${site.area}, ${site.city}. Specialist in dental implants, full mouth rehabilitation, crowns, dentures & cosmetic smile makeovers. Mon–Sat 10:30 AM–9:30 PM, Sun till 7:30 PM. Book a consultation.`,
+  title: `Dental Clinic, Mahalakshmi Layout, Bengaluru | Implants & Smile Makeovers | ${site.doctor}`,
+  description: `Top-rated dental clinic near Mahalakshmi Metro, Bengaluru. Implants, smile makeovers, crowns & full mouth rehab by Dr. Akshatha V (MDS Prosthodontist). Open evenings till 9:30 PM & Sundays. ${site.rating}★ on Google.`,
   alternates: { canonical: "/" },
   openGraph: {
-    title: `Prosthodontist in Bengaluru | ${site.doctor} — ${site.name}`,
-    description: `Dental implants, full mouth rehabilitation, crowns, dentures & smile makeovers by specialist MDS Prosthodontist in Mahalakshmi Layout, Bengaluru.`,
+    title: `Dental Clinic in Mahalakshmi Layout, Bengaluru | ${site.doctor}`,
+    description: `Top-rated dental clinic near Mahalakshmi Metro — implants, smile makeovers, crowns & full mouth rehabilitation by MDS Prosthodontist Dr. Akshatha V. Open till 9:30 PM evenings.`,
     url: "/",
     type: "website",
   },
