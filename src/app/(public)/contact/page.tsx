@@ -9,11 +9,11 @@ import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: `Book Appointment | ${site.rating}★ Dental Clinic, Mahalakshmi Layout Bengaluru`,
-  description: `Book a consultation with Dr. Akshatha V, MDS Prosthodontist, Mahalakshmi Layout, Bengaluru. Open evenings till 9:30 PM — Mon–Sat, and 7:30 PM on Sundays. ${site.rating}★ Google rating. Call or WhatsApp to confirm.`,
+  description: `Book a consultation with Dr. Akshatha V, MDS Prosthodontist, Mahalakshmi Layout, Bengaluru. Open evenings till 9:30 PM — Mon–Sat. ${site.rating}★ Google rating. Call or WhatsApp to confirm.`,
   alternates: { canonical: "/contact" },
   openGraph: {
     title: `Contact & Book Appointment | ${site.name}, Bengaluru`,
-    description: `Book a consultation at ${site.name}, ${site.area}, Bengaluru. Mon–Sat 10:30 AM–9:30 PM, Sun till 7:30 PM. Call or WhatsApp ${site.phoneDisplay}.`,
+    description: `Book a consultation at ${site.name}, ${site.area}, Bengaluru. Mon–Sat 10:30 AM–9:30 PM. Call or WhatsApp ${site.phoneDisplay}.`,
     url: "/contact",
   },
 };
@@ -90,7 +90,7 @@ export default function ContactPage() {
                     <tr><td className="pr-4 font-medium text-navy-soft">Tuesday</td><td>10:00 AM – 9:30 PM</td></tr>
                     <tr><td className="pr-4 font-medium text-navy-soft">Thursday</td><td>11:00 AM – 1:30 PM &amp; 4:30 – 9:30 PM</td></tr>
                     <tr><td className="pr-4 font-medium text-navy-soft">Saturday</td><td>10:30 AM – 9:30 PM</td></tr>
-                    <tr><td className="pr-4 font-medium text-navy-soft">Sunday</td><td>12:00 PM – 7:30 PM</td></tr>
+                    <tr><td className="pr-4 font-medium text-navy-soft">Sunday</td><td className="text-muted">Closed</td></tr>
                   </tbody>
                 </table>
               </li>

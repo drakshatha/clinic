@@ -20,7 +20,7 @@ export function Hero({
         <div className="animate-fade-up flex flex-col justify-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-blue/10 px-4 py-1.5">
             <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-xs font-bold text-blue">Open till 9:30 PM · Sundays too</span>
+            <span className="text-xs font-bold text-blue">Open till 9:30 PM · Mon–Sat</span>
           </div>
           <h1 className="max-w-xl text-4xl font-bold leading-[1.1] text-navy md:text-5xl lg:text-[3.25rem]">
             Dental Clinic in Mahalakshmi Layout, Bengaluru

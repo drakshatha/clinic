@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     default: `Dental Clinic, Mahalakshmi Layout, Bengaluru | ${site.doctor}`,
     template: `%s | ${site.shortName}`,
   },
-  description: `Top-rated dental clinic near Mahalakshmi Metro, Bengaluru. Dental implants, full mouth rehabilitation, crowns & smile makeovers by Dr. Akshatha V (MDS Prosthodontist). Open evenings till 9:30 PM & Sundays. ${site.rating}★ rated.`,
+  description: `Top-rated dental clinic near Mahalakshmi Metro, Bengaluru. Dental implants, full mouth rehabilitation, crowns & smile makeovers by Dr. Akshatha V (MDS Prosthodontist). Open evenings till 9:30 PM, Mon–Sat. ${site.rating}★ rated.`,
   keywords: [
     "prosthodontist in Bengaluru",
     "prosthodontist Mahalakshmi Layout",
@@ -119,7 +119,6 @@ const clinicSchema = {
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Thursday"], opens: "11:00", closes: "13:30" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Thursday"], opens: "16:30", closes: "21:30" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday"], opens: "10:30", closes: "21:30" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday"], opens: "12:00", closes: "19:30" },
   ],
   employee: {
     "@type": "Physician",

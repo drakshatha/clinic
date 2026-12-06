@@ -18,7 +18,7 @@ import { getGoogleReviews } from "@/lib/google-reviews";
 
 export const metadata: Metadata = {
   title: `Dental Clinic, Mahalakshmi Layout, Bengaluru | Implants & Smile Makeovers | ${site.doctor}`,
-  description: `Top-rated dental clinic near Mahalakshmi Metro, Bengaluru. Implants, smile makeovers, crowns & full mouth rehab by Dr. Akshatha V (MDS Prosthodontist). Open evenings till 9:30 PM & Sundays. ${site.rating}★ on Google.`,
+  description: `Top-rated dental clinic near Mahalakshmi Metro, Bengaluru. Implants, smile makeovers, crowns & full mouth rehab by Dr. Akshatha V (MDS Prosthodontist). Open evenings till 9:30 PM, Mon–Sat. ${site.rating}★ on Google.`,
   alternates: { canonical: "/" },
   openGraph: {
     title: `Dental Clinic in Mahalakshmi Layout, Bengaluru | ${site.doctor}`,
